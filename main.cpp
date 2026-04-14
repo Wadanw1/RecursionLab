@@ -1,3 +1,10 @@
+/*
+ * Name: Wadan Mehraban
+ * Class: CMPSC 272
+ * Date: April 13, 2026
+ * Description: Completed recursion lab with input validation and menu-driven logic.
+ */
+
 #include <iostream>
 #include <string>
 #include <limits> // Used for input validation
@@ -8,29 +15,43 @@ using namespace std;
 
 /**
  * @brief Utility function to get a non-negative integer from the user.
- * * This function handles invalid inputs (like text) and ensures the
- * number is not negative.
- *
- * @param prompt The message to display to the user.
- * @return A valid, non-negative integer.
  */
 int getNonNegativeIntInput(string prompt) {
+    int input;
+    while (true) {
+        cout << prompt;
+        cin >> input;
 
+        // check if input is a number and not negative
+        if (cin.fail() || input < 0) {
+            cin.clear(); // clear error
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard bad input
+            cout << "Invalid input. Please enter a non-negative integer." << endl;
+        } else {
+            return input;
+        }
+    }
 }
 
 /**
  * @brief Utility function to get a positive integer from the user.
- *
- * This function handles invalid inputs (like text) and ensures the
- * number is positive (>= 1).
- *
- * @param prompt The message to display to the user.
- * @return A valid, positive integer.
  */
 int getPositiveIntInput(string prompt) {
+    int input;
+    while (true) {
+        cout << prompt;
+        cin >> input;
 
+        // check if input is a number and at least 1
+        if (cin.fail() || input < 1) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input. Please enter a positive integer (1 or more)." << endl;
+        } else {
+            return input;
+        }
+    }
 }
-
 
 // --- Main Program ---
 
@@ -51,7 +72,6 @@ int main() {
         switch (choice) {
             case 1: // Factorial
                 n = getNonNegativeIntInput("Enter a non-negative number for factorial: ");
-                // Factorial grows very fast, warn user about potential overflow
                 if (n > 20) {
                     cout << "Input is very large. Result may overflow 'long long'." << endl;
                 }
@@ -60,7 +80,6 @@ int main() {
 
             case 2: // Fibonacci
                 n = getNonNegativeIntInput("Enter a position (n) for Fibonacci: ");
-                // Naive recursion is very slow for Fibonacci
                 if (n > 40) {
                     cout << "Calculating... This may take a while due to O(2^n) complexity." << endl;
                 }
